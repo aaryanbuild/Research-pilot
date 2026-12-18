@@ -1,0 +1,26 @@
+{
+  "name": "rearchpilot",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "ui": "node server.js",
+    "pipeline": "node run-pipeline.js",
+    "test:planner": "node test-planner.js",
+    "test:researchers": "node test-researchers.js",
+    "test:verifier": "node test-verifier.js",
+    "test:pipeline": "node run-pipeline.js",
+    "test:followup": "node test-followup.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@google/adk": "^2.6.0",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "unpdf": "^3.1.0"
+  }
+}
