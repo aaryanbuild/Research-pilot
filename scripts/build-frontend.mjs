@@ -1,8 +1,12 @@
-import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { cp, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT_DIR = fileURLToPath(new URL('..', import.meta.url));
+const cwd = process.cwd();
+const ROOT_DIR = existsSync(path.join(cwd, 'frontend'))
+  ? cwd
+  : fileURLToPath(new URL('..', import.meta.url));
 const FRONTEND_DIR = path.join(ROOT_DIR, 'frontend');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 
@@ -17,6 +21,7 @@ await writeFile(
   'utf8',
 );
 
+const files = await readdir(DIST_DIR);
 console.log(
-  `Built frontend into dist/ with API_BASE_URL=${apiBaseUrl ? apiBaseUrl : '(same-origin)'}`,
+  `Built frontend into ${DIST_DIR} (${files.join(', ')}) with API_BASE_URL=${apiBaseUrl ? apiBaseUrl : '(same-origin)'}`,
 );
