@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "ui": "node server.js",
+    "ui": "node backend/server.js",
     "pipeline": "node run-pipeline.js",
     "test:planner": "node test-planner.js",
     "test:researchers": "node test-researchers.js",

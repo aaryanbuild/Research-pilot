@@ -5,12 +5,12 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import multer from 'multer';
 import { InMemoryRunner } from '@google/adk';
-import { researchPipeline, runPipelineTurn } from './agents/pipeline.js';
+import { researchPipeline, runPipelineTurn } from '../agents/pipeline.js';
 
 const PORT = Number(process.env.PORT) || 3000;
 const USER_ID = 'web-user';
-const DOCS_DIR = fileURLToPath(new URL('./docs', import.meta.url));
-const PUBLIC_DIR = fileURLToPath(new URL('./public', import.meta.url));
+const DOCS_DIR = fileURLToPath(new URL('../docs', import.meta.url));
+const FRONTEND_DIR = fileURLToPath(new URL('../frontend', import.meta.url));
 const ALLOWED_EXTENSIONS = new Set(['.txt', '.md', '.csv', '.json', '.log', '.pdf']);
 
 const STAGE_LABELS = {
@@ -32,7 +32,7 @@ const upload = multer({
 });
 
 app.use(express.json());
-app.use(express.static(PUBLIC_DIR));
+app.use(express.static(FRONTEND_DIR));
 
 app.get('/api/docs', async (_req, res, next) => {
   try {
@@ -150,7 +150,7 @@ app.post('/api/research', async (req, res) => {
       type: 'result',
       sessionId: session.id,
       isFollowUp: Boolean(requestedSessionId),
-      markdown: writerText || state.final_report || '',
+      markdown: state.final_report || writerText || '',
       stats: {
         subQuestions: Array.isArray(state.sub_questions) ? state.sub_questions.length : 0,
         webFindings: Array.isArray(state.web_findings) ? state.web_findings.length : 0,
