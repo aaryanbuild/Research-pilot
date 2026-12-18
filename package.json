@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node index.js",
     "ui": "node backend/server.js",
+    "build:frontend": "node scripts/build-frontend.mjs",
     "pipeline": "node run-pipeline.js",
     "test:planner": "node test-planner.js",
     "test:researchers": "node test-researchers.js",
@@ -17,6 +18,9 @@
   "author": "",
   "license": "ISC",
   "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "dependencies": {
     "@google/adk": "^2.6.0",
     "express": "^5.3.0",

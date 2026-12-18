@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: research-pilot-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm run ui
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: CORS_ORIGIN
+        value: "*"

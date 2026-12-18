@@ -1,0 +1,1 @@
+window.RESEARCH_PILOT_API_BASE = '';

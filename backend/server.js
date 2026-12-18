@@ -12,6 +12,10 @@ const USER_ID = 'web-user';
 const DOCS_DIR = fileURLToPath(new URL('../docs', import.meta.url));
 const FRONTEND_DIR = fileURLToPath(new URL('../frontend', import.meta.url));
 const ALLOWED_EXTENSIONS = new Set(['.txt', '.md', '.csv', '.json', '.log', '.pdf']);
+const ALLOWED_ORIGINS = (process.env.CORS_ORIGIN || '*')
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
 
 const STAGE_LABELS = {
   planner_agent: 'Planning sub-questions...',
@@ -31,8 +35,29 @@ const upload = multer({
   limits: { fileSize: 10 * 1024 * 1024, files: 10 },
 });
 
+app.use((req, res, next) => {
+  const requestOrigin = typeof req.headers.origin === 'string' ? req.headers.origin.replace(/\/+$/, '') : '';
+  if (ALLOWED_ORIGINS.includes('*')) {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+  } else if (requestOrigin && ALLOWED_ORIGINS.includes(requestOrigin)) {
+    res.setHeader('Access-Control-Allow-Origin', requestOrigin);
+    res.setHeader('Vary', 'Origin');
+  }
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  if (req.method === 'OPTIONS') {
+    res.status(204).end();
+    return;
+  }
+  next();
+});
+
 app.use(express.json());
 app.use(express.static(FRONTEND_DIR));
+
+app.get('/api/health', (_req, res) => {
+  res.json({ ok: true, status: 'healthy' });
+});
 
 app.get('/api/docs', async (_req, res, next) => {
   try {
@@ -118,6 +143,7 @@ app.post('/api/research', async (req, res) => {
 
   res.setHeader('Content-Type', 'application/x-ndjson; charset=utf-8');
   res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('X-Accel-Buffering', 'no');
   res.flushHeaders?.();
 
   const send = (payload) => {
